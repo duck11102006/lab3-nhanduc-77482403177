@@ -2,7 +2,7 @@
 # Moi lenh chay tu thu muc goc cua repo. Go "make" de xem danh sach lenh.
 
 TOP    = mul16
-TB_TOP = tb_mul16_smoke
+:TB_TOP = tb_mul16_smoke
 RTL   := $(wildcard rtl/*.v)
 TB    := $(wildcard tb/*.sv)
 
@@ -24,7 +24,7 @@ help:
 	@echo "make clean       xoa thu muc sim"
 
 lint:
-	verilator --lint-only -Wall -Wno-fatal --top-module $(TOP) $(RTL)
+	verilator --lint-only -Wall -Wno-fatal --top-module mul16
 
 sim:
 	@mkdir -p sim
