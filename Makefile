@@ -1,9 +1,10 @@
-# Makefile repo bo nhan mul16 - ban Lab 3 (co loi, sua dan theo tai lieu).
+:# Makefile repo bo nhan mul16 - ban Lab 3 (co loi, sua dan theo tai lieu).
+# i
 # Moi lenh chay tu thu muc goc cua repo. Go "make" de xem danh sach lenh.
 
 TOP    = mul16
-:TB_TOP = tb_mul16_smoke
-RTL   := $(wildcard rtl/*.v)
+TB_TOP = tb_mul16_smoke
+RTL   := $(wildcard rtl/*.sv)
 TB    := $(wildcard tb/*.sv)
 
 # Tham so cho lenh trace; ghi de duoc: make trace A=200 B=7 W=8
@@ -14,8 +15,8 @@ W ?= 4
 .PHONY: help lint sim sim-icarus wave trace logs count
 
 help:
-	@echo "make l:int        kiem tra RTL bang Verilator"
-	@ech "make sim         mo phong $(TB_TOP) bang Verilator"
+	@echo "make lint        kiem tra RTL bang Verilator"
+	@echo "make sim         mo phong $(TB_TOP) bang Verilator"
 	@echo "make sim-icarus  mo phong bang Icarus Verilog"
 	@echo "make wave        mo sim/dump.vcd bang GTKWave"
 	@echo "make trace       bang tung chu ky cua mo hinh (A=$(A) B=$(B) W=$(W))"
@@ -24,7 +25,7 @@ help:
 	@echo "make clean       xoa thu muc sim"
 
 lint:
-	verilator --lint-only -Wall -Wno-fatal --top-module mul16
+	verilator --lint-only -Wall -Wno-fatal --top-module $(TOP) $(RTL)
 
 sim:
 	@mkdir -p sim
