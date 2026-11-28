@@ -1,4 +1,4 @@
-# Bộ nhân mul16 – Nguyen Nhan Duc, 77482403177
+# Bộ nhân mul16 – Nguyen Nhan Duc, 77482403177 - repo bo nhan
 
 Repo `lab3-<MSSV>`: Lab 3, sau đó dùng tiếp cho các lab bộ nhân. Đặc tả: `doc/dac-ta.md`.
 
