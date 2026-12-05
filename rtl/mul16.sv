@@ -21,9 +21,11 @@ module mul16 #(
     input  logic            resp_ready,
     output logic   [W-1:0]   p
 );
-    // TODO (lab bo nhan): kieu enum cho 3 trang thai, bien state va state_next
-
-    // TODO (lab bo nhan): khai bao 4 thanh ghi cua datapath theo bang
+    localparam int CW = (W > 1) ? $clog2(W) : 1; // so bit cua cnt
+    localparam int LAST = W - 1; // gia tri cnt o vong cuoi
+    typedef enum logic [1:0] {IDLE, CALC, DONE} state_t;
+    state_t state, state_next;
+    logic [2*W-1:0] acc; // tong tich luy
     //                        "Thanh ghi" trong dac ta (ten, do rong)
 
     // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
